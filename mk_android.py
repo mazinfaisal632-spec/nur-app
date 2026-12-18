@@ -14,7 +14,7 @@ def prep():
         "dependencies": {
             "@capacitor/core": "^6.0.0", "@capacitor/android": "^6.0.0", "@capacitor/cli": "^6.0.0",
             "@capacitor/push-notifications": "^6.0.0", "@capacitor/app": "^6.0.0",
-            "@capacitor/status-bar": "^6.0.0", "@capacitor/splash-screen": "^6.0.0"
+            "@capacitor/status-bar": "^6.0.0", "@capacitor/filesystem": "^6.0.0", "@capacitor/share": "^6.0.0", "@capacitor/splash-screen": "^6.0.0"
         }
     }, open("package.json", "w"), indent=2)
     json.dump({
