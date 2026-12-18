@@ -49,10 +49,11 @@ jobs:
           fi
       - name: Align and sign
         run: |
+          export KSP=$(head -n 1 pass.txt)
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           UNS=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -p -f 4 "$UNS" aligned.apk
-          $BT/apksigner sign --ks nur.jks --ks-key-alias nur --ks-pass file:pass.txt --key-pass file:pass.txt --out NUR.apk aligned.apk
+          $BT/apksigner sign --ks nur.jks --ks-key-alias nur --ks-pass env:KSP --key-pass env:KSP --out NUR.apk aligned.apk
           $BT/apksigner verify NUR.apk && ls -l NUR.apk
       - uses: actions/upload-artifact@v4
         with: { name: NUR-apk, path: NUR.apk }
