@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download icon (optional)
+        run: curl -fL -o icon.png https://otgxpabtpmfqekaykgbp.supabase.co/storage/v1/object/public/build/icon.png || true
       - name: Download app
         run: curl -fL -o Nur_Complete.html https://otgxpabtpmfqekaykgbp.supabase.co/storage/v1/object/public/build/Nur_Complete.html
       - uses: actions/setup-node@v4
