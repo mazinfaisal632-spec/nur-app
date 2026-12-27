@@ -28,7 +28,7 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 5.8.0
+          VERSION_NAME: 5.9.0
         run: python mk_android.py patch
       - name: Sync
         run: npx cap sync android
