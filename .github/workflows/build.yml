@@ -8,6 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch app and icon only if missing from the repo
+        run: |
+          [ -f app.html ] || [ -f Nur_Complete.html ] || curl -fL -o Nur_Complete.html https://otgxpabtpmfqekaykgbp.supabase.co/storage/v1/object/public/build/Nur_Complete.html
+          [ -f icon.png ] || curl -fL -o icon.png https://otgxpabtpmfqekaykgbp.supabase.co/storage/v1/object/public/build/icon.png || true
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
@@ -50,7 +54,8 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           UNS=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -p -f 4 "$UNS" aligned.apk
-          $BT/apksigner sign --ks nur.jks --ks-key-alias nur --ks-pass file:pass.txt --key-pass file:pass.txt --out NUR.apk aligned.apk
+          export KSP=$(head -n 1 pass.txt)
+          $BT/apksigner sign --ks nur.jks --ks-key-alias nur --ks-pass env:KSP --key-pass env:KSP --out NUR.apk aligned.apk
           $BT/apksigner verify NUR.apk && ls -l NUR.apk
       - uses: actions/upload-artifact@v4
         with: { name: NUR-apk, path: NUR.apk }
